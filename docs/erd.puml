@@ -1,0 +1,11 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "entry" as entry {
+  * id : BIGINT <<PK>> <<generated>>
+  --
+  * check_in : TIMESTAMP
+  * check_out : TIMESTAMP
+}
+@enduml
