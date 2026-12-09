@@ -1,0 +1,39 @@
+@startuml
+class Entry <<Entity>> {
+  - id : Long
+  - checkIn : LocalDateTime
+  - checkOut : LocalDateTime
+  + getId() : Long
+  + setId(id : Long)
+  + getCheckIn() : LocalDateTime
+  + setCheckIn(checkIn : LocalDateTime)
+  + getCheckOut() : LocalDateTime
+  + setCheckOut(checkOut : LocalDateTime)
+}
+
+class EntryController {
+  ~ entryService : EntryService
+  + index() : List<Entry>
+  + create(entry : Entry) : Entry
+}
+
+class EntryService {
+  - entryRepository : EntryRepository
+  + createEntry(entry : Entry) : Entry
+  + findAll() : List<Entry>
+}
+
+class EntryRepository
+
+interface "PanacheRepository<Entry>" as PanacheRepository {
+  + persist(entity : Entry)
+  + listAll() : List<Entry>
+}
+
+EntryController --> EntryService
+EntryService --> EntryRepository
+EntryRepository ..|> PanacheRepository
+EntryController ..> Entry
+EntryService ..> Entry
+EntryRepository ..> Entry
+@enduml

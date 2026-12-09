@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+actor Mitarbeiter
+rectangle "Punch Clock" {
+  usecase "Zeiteinträge anzeigen" as UC1
+  usecase "Zeiteintrag erfassen" as UC2
+}
+Mitarbeiter --> UC1
+Mitarbeiter --> UC2
+@enduml
