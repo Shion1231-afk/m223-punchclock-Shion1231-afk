@@ -2,22 +2,31 @@
 hide circle
 skinparam linetype ortho
 
+entity "application_user" as application_user {
+  * id : BIGINT <<PK>>
+  --
+  * username : VARCHAR <<unique>>
+  * password_hash : VARCHAR
+  * role : VARCHAR
+}
+
 entity "category" as category {
-  * id : BIGINT <<PK>> <<generated>>
+  * id : BIGINT <<PK>>
   --
   * title : VARCHAR
 }
 
 entity "entry" as entry {
-  * id : BIGINT <<PK>> <<generated>>
+  * id : BIGINT <<PK>>
   --
   * check_in : TIMESTAMP
   * check_out : TIMESTAMP
   category_id : BIGINT <<FK>>
+  * user_id : BIGINT <<FK>>
 }
 
 entity "tag" as tag {
-  * id : BIGINT <<PK>> <<generated>>
+  * id : BIGINT <<PK>>
   --
   * title : VARCHAR
 }
@@ -27,7 +36,8 @@ entity "entry_tag" as entry_tag {
   * tag_id : BIGINT <<FK>>
 }
 
-category ||--o{ entry : "hat"
+application_user ||--o{ entry : "erfasst"
+category |o--o{ entry : "kategorisiert"
 entry ||--o{ entry_tag
 tag ||--o{ entry_tag
 @enduml
