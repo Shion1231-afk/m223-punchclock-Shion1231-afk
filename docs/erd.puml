@@ -2,10 +2,32 @@
 hide circle
 skinparam linetype ortho
 
+entity "category" as category {
+  * id : BIGINT <<PK>> <<generated>>
+  --
+  * title : VARCHAR
+}
+
 entity "entry" as entry {
   * id : BIGINT <<PK>> <<generated>>
   --
   * check_in : TIMESTAMP
   * check_out : TIMESTAMP
+  category_id : BIGINT <<FK>>
 }
+
+entity "tag" as tag {
+  * id : BIGINT <<PK>> <<generated>>
+  --
+  * title : VARCHAR
+}
+
+entity "entry_tag" as entry_tag {
+  * entry_id : BIGINT <<FK>>
+  * tag_id : BIGINT <<FK>>
+}
+
+category ||--o{ entry : "hat"
+entry ||--o{ entry_tag
+tag ||--o{ entry_tag
 @enduml
